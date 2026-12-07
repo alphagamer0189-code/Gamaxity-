@@ -1,0 +1,25 @@
+name: build-gamaxity-lite
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity Lite changes
+      run: echo 'H4sICDJuFmsCA3BhdGNoX2xpdGUucHkAnVZRU+JIEH7Pr+gLDwEFBLw996jyIYdZSG1MLBJWrcimhmQCoyFJTQaVf789IbCA7p53IiV093z99dc9Hdkyz7gATpXJxLwKLNM24BK01YpF+Fels7hHulG3RUkvbv05631qkW7vvHVBuxfR3xfd3udurGqKEtEYitWsXjQhS6ImpPSl0VcAf0hRUEyAVmApoF/NiQgXIAifUwFpJiDOVmnUBxVOZZjf/9SZlkc5FSuOZ9qc5gkJaX0L3YRuQ1FySbTg4RlaZmc5CZ+CMEtjNm+LbJloSoH+LKdpPW8CTcMsYun8UluJuPVZayAmieqNMqgirqVkSWXRNuLBIEHmLFS1Y8cdDMmSvDKxVjU8j4TQxWkbUdI63ynnf1enp/L0TtemrD7EWsUl0q90wcOX0C1pbDAQ4pnygmUS9sH3vz9MpycPU0njp93vNqGDv9K8D1pWs5NL1VNZ+IKkIY3gmaQsSQgUCxJRjqJzuGYpDTmJxR9q8011fZgn2QtqBhmnBfameGHYODJLKKRsvhBQPK3VhsLKnCyN6Gtdq0kxZSsKIJzim5N0TiOtoub32RSRNO1XgXJGEhoLEBnwMknGka1S23xrLbNCbE8CK7A8ySeC2RpwBMkqEYri+1XAdCrnEmsse2cOR17gevrYVZUlEZQzkkhSvjpIslVUSAnGFMvgg8UqfVLl4SLkLBdVLzT5Uuxt6X1AleVI4yQXUE8zICuecdJQqsjfEhnqln53f8zERUWRxv8lNCcJeV1DliZrqC8oeV5/jIw+GTtj/Tec/j31pnbsbcXhv6c/yvvhlPWq8btcOF3K9t5rL9p7l/+FM0HrxZslUu2PhaaEH1keYbU8QkxUq6qyrWBoObeBZ9xBr30O2i985+0O4LWYJRlO8qW8EkqNxXKP7k0qrsEa7kZptCqZlBqOBIuVw+hN694LR9Ne9jJsg43sOu+DHYzDxwAk/TDIKY+rWs5OdosELNMz+lDu8iyOQSwo0FfUtmDP+CmOaSiKch/91YE4L+DkTNmldIJb/Zuh/CzrxtJtzz22SqMxto/NE/vKGN/q6Dr2vGssm+OOzOtrY3wA/k0PbMd0DwAM3RshhHtjDL7u2d2R43imPSw12rMPLGdytZV2bHyxjIFnOvb7ZF1vbOhf3T3nWDft4Np0vcC50Qemd38MfR98cYZ7RsP2MCowroZGMMK2WrK1b/i4I/3KuT02d4LrieWZln5/oIPk8M9BdCmYhVTLAXjE3odtvn0UlJOhbW5J6Pcf5ebfjPspVLOCj4KHVJPf/cf+9GO3NmwoOeYQ9c0/Erj8syd8DP0Awf8gZckIAAA=' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 2 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-lite-android
+        path: ./build/pack-android
+        
