@@ -1,0 +1,25 @@
+name: build-gamaxity
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity changes
+      run: echo 'H4sICKlcFmsCA3BhdGNoLnB5AJ1VXXPaOhB916/Yax5kWiCY3DS5zPDA5GbSTEk6Q5JpOo7LCFkGJUbySHIJ//6ujMknTenlYzxod8+es7ta5KLQxoER5Pr67N/J6OziBAZAy1Km+AzENOuxKI3agvWy9t/T3kGbRb399qGIDtN/DqPeUZQFlJBUZGDLaWhboPO0BUosm30C+GLWCkyApyAVoD0omONzcMzMhAOlHWS6VGkfAvjo3eL+QTepQo1wpcGYjhFFzrgIN9AtiJqEFJ6oNXwPT6Z7BeP3E65VJmcdpxc5JRbtuhAqLFogFNepVLMBLV3WPqJNxGRp2KycauJUsYXwoi8QD45zZC55QF8bbuCULdiDdKuAYjwSQpMRHURRoXmsXPwjSD766Me6trx6jlrdAOnXdcHgAUQVjTUGQvwUxkrtYW/j+Mdtkny4TTyNp/M4akEXP/74OWil5rFcwVB54XOmuEjhJ1MyzxnYOUuFwaIbOJdKcMMy91fQeqOuD7NcL7FmoI2w2Bu7lNg4Ns0FKDmbO7D3q6BJZJVTqlQ8hLThi+lbYYEZgV/D1EyktKYW92WCSJT+ytHPSC4yB06DqZJog2xJY/2rvdDWbSJBWpTn+aQwXQGOICtzR0gc1w5J4ucSNVa9Ozv9fDW5vBqOLwOyYE4YyXJPKg6Oc12m1pdgLFCGOZ6X6j7wwZYbWbi6F9S/ycVGeh+wyn6kcZIthEoDK402rElqz3eJnA5Hw5vvr5lcYkWRxv8lNGM5e1iBVvlqJxLD6/HX8fAdLr9PudaMPV3n/oO0r/LtnCqsG/1YZ5wmsrnndEm3XfalkU6E9s3SqPfFnBK+y7Lg9bLgmKhRq7oYTU5HX79Nrk5uoNfZB/oL236nC/QlxN7ea8fRyfALdDuftqI8Gd9ncvn57Pz8ZIyuR1txnuwV1DTXeJcG/lKShsz8Jn92V3ARN3A7+8NR3TjSwKGUGXnpvR6ibe549IxB5bbGxnp1t4O9GMzdADz9O5TBO2aziypDXSwe9+/86lmrxRV0qyg+eHzXT3abHt4kBUK7cP0HhktH3+P6+w9eGy3PQQcAAA==' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 1 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-android
+        path: ./build/pack-android
+        
