@@ -1,0 +1,24 @@
+name: build-gamaxity-sky
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity Sky changes
+      run: echo 'H4sICPY1MWsCA3BhdGNoX3NreS5weQCNVv9vokoQ/52/Yh5NA7Z+QT2vrUnzwilV8yw0Qq/tqWdWWJUWwbDL9UzeH/9mET3kbN4RhTA7M5/58pld/PUmijnEtAx+JEkeXQBL5iorQxR4ZQjpe6ktAV6EMYqKKAU/BFyXN4S7K+AkXlIOYcRhESWh1wYZLoXauP1Zm6amMeVJjDbVmG4C4lJ177oM9VKGSTk+VBfFZI2x/CBBQjNkIYRb9FLFyEI1Vs5Q1Q8pnLMJuxx/n4S16cXf6oRd1Gr/TsKSAuc7L6l14QrIeu4RWLch5wZ/50yYqTn0MqyryzhKNmq9BP4i91ZlmDRn7z5fqcokVEpAA0ZBgVpNKZ1ExRRcLA6/xXxzxcS0bqGOpYw23I/CYhFFMPkCupJ0BpXDBRvivs3cKFz4yyqP1kFuTdpgxRQWuzUs87xW1FQkhuvRhobqpgw0dCPPD5e3SsIXlWulhI0inlpKlTI2KCIYfJVN9AedADPwXVkpLjxDj6zJT59vwX7bygr6KHYvSXxP6I+/y9PL1MNe8nmhuVek1ag053Va+eRdk8qN++mq0qCt+bVXJzfaoikMWK6aR5VMA94hIdAPGjNR1VuYjJEl0+nFZCrgfsnHWHsNf9OC0zTvA1tlPRQlWpHQpR5yI/SDgABbEY/G2K4Y7pFFbkwW/C8Ze5kvQBs8LOV6C+xtixCrKOJYZxD8QbxlEL2L1yimrAp2skF/gb9c8apckvw0Bj/06E9VORNtEE1kQGKK/5iES+opWajjtj9Fvsiy/IGiGNmALjjwCGKBgJgYPdIpfausI8b3luAzTJfMAzSbbwGHhCQBl6TxOFOYTqVscrBnX6znWWdoPXZtWVoTTmOfBCKmsdwJosRjoiIjilnEnVUSvsnClrmxvyM8clRRpDvddgzbaR9q66amklj7ANa27pzTuKcA7AhT3zkFNUuolLrHkkn7MVDelVOz8B77nKqsVBi+bJpWHw/dXkOR3D8ZNnSfJ0Qb5mlvcHwioD95TIDjI8GuCgOWOhVEx73lsJWZw1lvaD3NHOMZGtUmKB+sNasaKClkxk+PvIcVxrcBFVTF5LBYMZMEuw9boiDRON2PVAWddfUnc/bNMAdOf9axhgglRsttqlq1cV3GWwtvV1ppvyX+Mupbo8E3y8ysdkYYkZbq4+1T64SR0e0Ze5w9UqPa0Mr1neX1b0gvhegO4TXTyFpoeXPC6Di6zKi+Q2ppJ4zMQa/vHGPtkbQGImlNvNUbp4yOsA5GIjztsyjhSaSjShyMroRRWvcd0jQ7PAVLfj9c096vkWeFTUk61hegdt+ynIHZm9mOPpo9GKOB1RUptqoaUuj/9LvGUH8R6vXrD/TvB7aDaqY9cFJFUQDBTdwNF9n81i7geFeluIdv+SqdlcUCx8OlG35qkwUSekdjBRc16TAR1uxJ/2pIZ3ji4jcIxqI/jqyRnhP09KH+/JKmYufED0PddOyitRAaI7MofjS7xuhJx6XiyklhOqR2f3B/b4yK4qGh/3ME+FWfmdbAPnJq6E4f3doPRievnO6WWYazkXE3NDrOwDJPB2o7I4TKpzzSB+auV9aD3sFeFV2/zO6sXk5omA5q7djaR+IOBXl/i8fu613rqSjWZvePQ2eA1DmqgYjhC2oLTrwiN9xqvD8g8YjxFxm/3HH7VZyHKYMuQXyi4cMdv7anf7bZuyVpg565uvvGxYMwesMj+T91rC7ZLAsAAA==' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 4 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-sky-android
+        path: ./build/pack-android
