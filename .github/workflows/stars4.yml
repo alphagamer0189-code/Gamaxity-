@@ -1,0 +1,34 @@
+name: build-gamaxity-4stars-mcpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity 4 Stars changes
+      run: echo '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' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 8 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-4stars-android
+        path: ./build/pack-android
+    - name: Make .mcpack and publish it as a release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        cd build/pack-android
+        zip -r -q ../Gamaxity-Sky.mcpack .
+        cd ../..
+        gh release create "4stars-${{ github.run_number }}" build/Gamaxity-Sky.mcpack --repo "${{ github.repository }}" --title "Gamaxity Sky 4 Stars" --notes "Download the .mcpack file and open it with Minecraft (MB Loader)."
