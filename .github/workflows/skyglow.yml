@@ -1,0 +1,34 @@
+name: build-gamaxity-skyglow-mcpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity Sky Glow changes
+      run: echo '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' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 7 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-skyglow-android
+        path: ./build/pack-android
+    - name: Make .mcpack and publish it as a release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        cd build/pack-android
+        zip -r -q ../Gamaxity-Sky-Glow.mcpack .
+        cd ../..
+        gh release create "skyglow-${{ github.run_number }}" build/Gamaxity-Sky-Glow.mcpack --repo "${{ github.repository }}" --title "Gamaxity Sky Glow" --notes "Download the .mcpack file and open it with Minecraft (MB Loader)."
