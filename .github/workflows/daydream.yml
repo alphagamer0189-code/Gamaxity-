@@ -1,0 +1,34 @@
+name: build-gamaxity-daydream2-mcpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity Daydream2 changes
+      run: echo 'H4sICKFTMmsCA3BhdGNoX3NreTcucHkAtVhZc+JIEn7Xr6ilo0OSDUISNxPeCQ1W28RicCB5bA+miUIHqC0kVofd7PHfN7MQWGigm3lYwrZMVX6ZWXmXvNU6jBISOWXihRxnOy6J07kQl0no22USOO9ilyPwoXHsACGsEi8gsF9a08RakoRGCychQZgQN0wDu0tK5BLJJt2mPGXQyEnSCDBS5Kx9ajnCjnWZKGIm00ngIViwTFegyxv1UyeTjIvkCrhIoFkgRPwnIPUCh3yOX+LLydeXoDq9+FV4iS+q1f+8BCJPPm+5MHTh49PV3KZk1SU5NvDzOUaYkJNeJitpEYXpWlBE4rm5b1IMh07idy9ZCvxLwIvE8WOH8KRa5cWjUuEIFhgnuYLz5owJx7oiCpgyXCdeGBSNiMrkDWhx3CdS2X/ImlqvMysMXG8hJeHKz+1xa7AYH0dWFcw8rxYpeS6G/XDtBMK6TJzACm0vWFzxaeJW2rwIjqK2IDKiLBp4VAa+lobAj/R8OIFnlfjcxg1d0e9esiHG64Zc040NTFYlHrgU/Zemno2IydfS9JLx2K1Yrip3Wh1asVRVrdSd1rxCLatWacpura7IzXptXkNAnLPngS2ZyltJIOjNiWK06xV5mUCcTKcXL1MU97E+AevL8DMtMGUn38drSQvQSEsaWI4N0RF4vk9JvKS2E4HDInIHcWRF1E3+ViofWqJLmB02JH7dgIhlGCZgaYIRBPIWfviOX8PIiSVipGvg53uLZSKVRM5jOniB7XwX+E/oCHRjTGjkwG9Eg4Vj85mqk643hYgplUonCDFpfcdNSBKSCCWATNAeAop9q6zCONkhiRfDcencB9h8QyBNaOonHDeZZATTKZflDvjst9HTrDcYPVwbJW5FEyfyqI86TUo9P0ztGC0yduAUUW+ZBq8lxMZW5G1DHqKU57kvmmHqhtnd29ZiUA73Tog1Rl/M43KPCTBCOPqWKRGyA4mMPZiM2yUC/84fy4b3yEscIRYL6Zfl0/J02u0oeM46J92AfT4gumTOfAPpExLnexJRksAjBa8iIGZMMdChuuyL2XAwuxmMHmem/kRUqUb4E3s1SSY8E5nFp03fg0qcbHwHQxUOB8aKYg6je18UMYgmrCIJPDC71h6Hsz/0Yd+8nfVGAxBFMLesmiBLrUZZljr1RlmVWrVaqyHuKuMH8nY07v8xGu6gW2RdUlqdsiI1Owrj0GooR6D69Y2+F/kXoM9Fdff6NpSfafxcVHiPRZAiqTJwALN2jkELCp8LHfZvbs2CzjuoDOrKKvxRGq1jqENt9yilozJQs92ER72lHMMeqnsudqz1T8aDoiqIUdpyHR5qR1aPYI9GxM+xZn9oziCwd8b90FmRFDAvWqpzBHILZ81h8hAGKzjDHA31O+1+Zj7f63s/1g9IbrS7Oy2vBpKAfxtINc3GGczaP487LBd3bTNLP7KIKFYKImg93YDK8X0dxpj/ilSDZkKhFlBW5GSp3Wi1y9veUbVp9EqgzUCFQwnKQfMVfl2JX6vVXE3Qn+5HxsNYR66FclHYyo8xyFn9CWdDMx/GmtkfDYFBvcA7t7lV/4iA2k8EoBth8BMBGvGF9RelwHA3KChsUiA0sNkJ9v/XdtNYwfjb4Sz+mM5K6KoVlOhCP+cOXYsBYdyORqDMzcwwtTEaAA0pHiHE+P8NanNvoG8JIWR/SIjPLV3zKN2B5Nm9Pu6PrpG+Icln0F/rA+0ZyWsnyO/6hglUQ6NvPm/VkBvYT2CCcbOeW70gh5OQA3PXJlkym7ouRLPlrJNjgxHzR74Vkosqt3fvaPao/a5zn8ATcHMAXbSH8Wis5RZutIH29MxOYuSW7wfa0DSKaFzUx8Pi8sPwWh8/arBV3Dm6yBqrcdu/u9PHxWVw6T8OBP6uzYajvnHAVNfMW2Br3Ou9PDGbcLITzsb6l4Hew5Q5rqhhjkFU/sisrDJfje61HviqyPp59mV0k1vUhyZQbRsA1scB9oM/6WPcatejx+KyPLt7GJh9iBywAUbAN4gES4p2IywMgZ6bRZM16X7DiZXFyyXBaxQ8rMm37vS8ccxiBbNeiJwuoXixJCEEyvaWto06ouJ471C4sMLyJiYNAoNgG/5YGwtGHhy8kV4sTHBuGlgs+6sQpjjILc8Z5JbZYLaEM7h+SCHIYQU6SmXlBQKdx0Jbki/SN2kjlnFZ/AWujlC8A4c/iaifQhyKS+B/hCTVEzUgg4O9/xI1wSuwkJC/M61E8u/dpRSb5iyGe1KCEwLo9V+8EZ/nwyUWjJ299zN8FYpF1Y3oYuUEiRRbPOeeY/SQ3Qt48FMP6ndELq9I8VAXgb+9iRhZ0BjgcuHNc96vvQhZv0luuAA4dOQZxnb0jkqNqReY3sqB7iz9S/wF9MH2cIVBm7V46VsIVmTt/f+uAKTJZ0lxQQ98YQGXYpjkL8jr9sUCjuuvOKazW59QF0VmPIwOt4xZUcYWFp3pHxf8s1R3xj+dFT9KBXUXnCoI270JusgmOxhZoM9lQcYfIWgqnSZuq0oDniojy5T/kTo/jjqVlY408P6ZOtDH7RQKgGfDzTgkAnu98UTSGJpOsoQigm83PmjAstt6gvfRMnlfelBRLBrA3ZLGS4KvhEgIuIgwRuwentUUYO9X08TzpfWG59JzQjrNbJfCUMLekfBdwndk2a3Z7Xml1prXK/VmAyBuo1np1GEubzm1plVr8KU8grap4tZbVqUpz/GtiitX5q7bqrRrMMJTuAw3VYsvnRkTKRwHKnoibN//OTYJXwH7P+KrTi9IFAAA' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 11 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-daydream2-android
+        path: ./build/pack-android
+    - name: Make .mcpack and publish it as a release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        cd build/pack-android
+        zip -r -q ../Gamaxity-Sky-Daydream2.mcpack .
+        cd ../..
+        gh release create "daydream2-${{ github.run_number }}" build/Gamaxity-Sky-Daydream2.mcpack --repo "${{ github.repository }}" --title "Gamaxity Sky Daydream 2" --notes "Download the .mcpack file and open it with Minecraft (MB Loader)."
