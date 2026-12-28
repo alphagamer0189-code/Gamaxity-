@@ -1,0 +1,34 @@
+name: build-gamaxity-rainbow-mcpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: devendrn/newb-x-mcbe
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+        cache: 'pip'
+    - name: Apply Gamaxity Rainbow changes
+      run: echo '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' | base64 -d | gunzip > /tmp/patch.py && python /tmp/patch.py
+    - run: pip install -r requirements.txt
+    - run: |
+        ./build.sh setup
+        ./build.sh pack -p android -v 9 --no-zip
+    - uses: actions/upload-artifact@v4
+      with:
+        name: newb-x-gamaxity-rainbow-android
+        path: ./build/pack-android
+    - name: Make .mcpack and publish it as a release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        cd build/pack-android
+        zip -r -q ../Gamaxity-Sky-Rainbow.mcpack .
+        cd ../..
+        gh release create "rainbow-${{ github.run_number }}" build/Gamaxity-Sky-Rainbow.mcpack --repo "${{ github.repository }}" --title "Gamaxity Sky Rainbow" --notes "Download the .mcpack file and open it with Minecraft (MB Loader)."
